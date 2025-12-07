@@ -2,7 +2,7 @@ let userscore = 0;
 let compscore = 0;
 
 let choices = document.querySelectorAll(".choice");
-
+let winnermsg = document.querySelector("#msg");
 const gencompchoice = () => {
   let options = ["rock", "paper", "sissors"];
   const rdmidx = Math.floor(Math.random() * 3);
@@ -16,8 +16,10 @@ const drawgame = () => {
 const showWinner = (userWin) => {
   if (userWin) {
     console.log("you win!");
+    winnermsg.innerText = "You win";
   } else {
     console.log("you lose");
+    winnermsg.innerText = "You lose";
   }
 };
 
@@ -36,12 +38,12 @@ const playgame = (userchoice) => {
       userWin = compchoice === "paper" ? false : true;
     } else if (userchoice === "paper") {
       //rock,sissors
-      userchoice = compchoice === "sissors" ? false : true;
+      userWin = compchoice === "sissors" ? false : true;
     } else {
       //paper, rock
-      userchoice = compchoice === "rock" ? false : true;
+      userWin = compchoice === "rock" ? false : true;
     }
-    showWinner();
+    showWinner(userWin);
   }
 };
 
@@ -51,3 +53,23 @@ choices.forEach((choice) => {
     playgame(userchoice);
   });
 });
+
+//   else if (userchoice === "rock" && compchoice === "paper") {
+//     userWin = false;
+//     showWinner();
+//   } else if (userchoice === "rock" && compchoice === "sissors") {
+//     userWin = true;
+//     showWinner();
+//   } else if (userchoice === "paper" && compchoice === "sissors") {
+//     userWin = false;
+//     showWinner();
+//   } else if (userchoice === "paper" && compchoice === "rock") {
+//     userWin = true;
+//     showWinner();
+//   } else if (userchoice === "sissors" && compchoice === "paper") {
+//     userWin = true;
+//     showWinner();
+//   } else if (userchoice === "sissors" && compchoice === "rock") {
+//     userWin = false;
+//     showWinner();
+//   }
