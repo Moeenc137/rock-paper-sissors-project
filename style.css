@@ -61,6 +61,7 @@ img {
   font-family: sans-serif;
   display: inline;
   border-radius: 18px;
+  padding: 15px;
 }
 
 .msg-container {

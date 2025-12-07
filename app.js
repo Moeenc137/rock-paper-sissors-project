@@ -11,15 +11,16 @@ const gencompchoice = () => {
 
 const drawgame = () => {
   console.log("game was draw.");
+  winnermsg.innerHTML = "Game was draw";
 };
 
 const showWinner = (userWin) => {
   if (userWin) {
     console.log("you win!");
-    winnermsg.innerText = "You win";
+    winnermsg.innerHTML = "You win";
   } else {
     console.log("you lose");
-    winnermsg.innerText = "You lose";
+    winnermsg.innerHTML = "You lose";
   }
 };
 
