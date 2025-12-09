@@ -14,11 +14,18 @@ const drawgame = () => {
   winnermsg.innerHTML = "Game was draw";
 };
 
+let compscorepara = document.querySelector("#comp-score");
+let userscorepara = document.querySelector("#user-score");
+
 const showWinner = (userWin) => {
   if (userWin) {
+    userscore++;
+    userscorepara.innerHTML = userscore;
     console.log("you win!");
     winnermsg.innerHTML = "You win";
   } else {
+    compscore++;
+    compscorepara.innerHTML = compscore;
     console.log("you lose");
     winnermsg.innerHTML = "You lose";
   }
